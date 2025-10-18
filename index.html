@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UNO 小游戏</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>UNO 小游戏</h1>
+      <div class="controls">
+        <label for="difficultySelect">难度：</label>
+        <select id="difficultySelect">
+          <option value="easy">简单</option>
+          <option value="normal" selected>普通</option>
+          <option value="hard">困难</option>
+        </select>
+        <button id="newGameBtn">重新开始</button>
+      </div>
+    </header>
+
+    <main id="game">
+      <section class="status">
+        <div>当前玩家：<span id="currentPlayerLabel"></span></div>
+        <div>当前颜色：<span id="currentColorLabel" class="color-chip"></span></div>
+        <div>弃牌顶：<span id="topCardLabel"></span></div>
+      </section>
+
+      <section class="board">
+        <div class="pile">
+          <button id="drawBtn" class="draw">摸牌</button>
+        </div>
+        <div class="discard" id="discardArea"></div>
+      </section>
+
+      <section class="players" id="playersArea"></section>
+
+      <section class="hand">
+        <h2>你的手牌</h2>
+        <div id="handArea" class="hand-cards"></div>
+      </section>
+
+      <section class="log">
+        <h3>日志</h3>
+        <div id="logArea" class="log-area"></div>
+      </section>
+    </main>
+
+    <div id="colorPicker" class="modal hidden">
+      <div class="modal-content">
+        <h3>选择颜色</h3>
+        <div class="color-options">
+          <button data-color="Red" class="chip red">红</button>
+          <button data-color="Yellow" class="chip yellow">黄</button>
+          <button data-color="Green" class="chip green">绿</button>
+          <button data-color="Blue" class="chip blue">蓝</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
